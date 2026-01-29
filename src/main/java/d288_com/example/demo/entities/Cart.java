@@ -56,7 +56,7 @@ public class Cart {
     @JoinColumn(name="customer_id")
     private Customer customer;
 
-    @OneToMany(mappedBy = "cart", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "cart", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<CartItem> cartItems = new HashSet<>();
 
     public Cart (){}
@@ -67,6 +67,15 @@ public class Cart {
         this.partySize = partySize;
         this.status = status;
         this.customer = customer;
+    }
+
+    public void add(CartItem item){
+        if (item != null){
+            if (cartItems == null) cartItems = new HashSet<>();
+
+            cartItems.add(item);
+            item.setCart(this);
+        }
     }
 
 }

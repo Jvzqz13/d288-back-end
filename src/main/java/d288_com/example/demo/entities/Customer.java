@@ -51,7 +51,7 @@ public class Customer {
     private Division division;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<Cart> carts = new HashSet<>();
 
     public Customer() {}
