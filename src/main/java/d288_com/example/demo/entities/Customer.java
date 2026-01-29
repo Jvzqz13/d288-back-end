@@ -1,6 +1,7 @@
 package d288_com.example.demo.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,6 +13,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@Table(name = "customers")
 @Getter
 @Setter
 
@@ -19,14 +21,18 @@ public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "customer_id")
     private Long id;
 
+    @Column(name = "customer_first_name")
     private String firstName;
 
+    @Column(name = "customer_last_name")
     private String lastName;
 
     private String address;
 
+    @JsonProperty("postal_code")
     @Column(name="postal_code")
     private String postalCode;
 
@@ -60,9 +66,7 @@ public class Customer {
     }
 
     public void addCart(Cart cart) {
-        if (carts == null) {
-            return;
-        }
+        if (carts == null) return;
         carts.add(cart);
         cart.setCustomer(this);
     }
