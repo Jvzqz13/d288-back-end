@@ -3,6 +3,9 @@ package d288_com.example.demo.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -25,15 +28,19 @@ public class Customer {
     private Long id;
 
     @Column(name = "customer_first_name")
+    @NotBlank
     private String firstName;
 
     @Column(name = "customer_last_name")
+    @NotBlank
     private String lastName;
 
+    @NotEmpty
     private String address;
 
     @JsonProperty("postal_code")
     @Column(name="postal_code")
+    @NotEmpty
     private String postalCode;
 
     private String phone;
